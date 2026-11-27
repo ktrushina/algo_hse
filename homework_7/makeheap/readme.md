@@ -46,17 +46,7 @@
 
 Для $n \ge 1$ сумма высот ограничена числом элементов
 
-$$
-
-\sum_v h(v)
-
-= \sum_{d=1}^{\lfloor \log_2 n \rfloor} \left\lfloor \frac{n}{2^d} \right\rfloor
-
-\le n \sum_{d=1}^{\infty} \frac{1}{2^d}
-
-= n
-
-$$
+$$\sum_v h(v)= \sum_{d=1}^{\lfloor \log_2 n \rfloor} \left\lfloor \frac{n}{2^d} \right\rfloor\le n \sum_{d=1}^{\infty} \frac{1}{2^d}= n$$
 
 Каждый спуск на один уровень требует постоянного числа сравнений и одного обмена. Внешний цикл выполняет ⌊n/2⌋ итераций. С учетом завершающих проверок общее время составляет `Θ(n)`.
 
