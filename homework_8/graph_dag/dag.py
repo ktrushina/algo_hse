@@ -16,7 +16,7 @@ def analyze_graph(graph):
                 if state.get(neighbor) == active:
                     # Ребро ведет к вершине на текущем пути DFS
                     cycle = [vertex]
-                    while cycle[-1] != neighbor:
+                    while cycle[-1] is not neighbor and cycle[-1] != neighbor:
                         cycle.append(parent[cycle[-1]])
                     cycle.reverse()
                     cycle.append(neighbor)
