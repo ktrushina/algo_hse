@@ -10,6 +10,11 @@ from graph import connected_components
     pytest.param({0: [1], 1: [0]}, [[0, 1]], id="symmetric-edge"),
     pytest.param({0: [], 1: [0]}, [[0, 1]], id="reverse-edge-only"),
     pytest.param({0: [1]}, [[0, 1]], id="neighbor-missing-as-key"),
+    pytest.param(
+        {"A": ["X"], "B": ["X"], "Z": []},
+        [["A", "B", "X"], ["Z"]],
+        id="neighbor-only-vertex-connects-two-keys",
+    ),
     pytest.param({0: [0, 0]}, [[0]], id="self-loops"),
     pytest.param({0: [1, 1, 0], 1: [0, 0]}, [[0, 1]], id="repeated-edges"),
     pytest.param({0: [1, 2], 1: [2], 2: [0], 3: [], 4: [5]},
@@ -29,6 +34,14 @@ def test_components(graph, expected):
     assert all(len(group) == len(set(group)) for group in result)
     assert graph == original
 
+def test_dfs_follows_one_branch_before_returning():
+    graph = {
+        "A": ["B", "C"],
+        "C": ["D", "E"],
+        "E": ["B"],
+    }
+
+    assert connected_components(graph) == [["A", "B", "E", "C", "D"]]
 
 def test_long_chain():
     n = 10_000
