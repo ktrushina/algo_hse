@@ -33,4 +33,4 @@ def connected_components(graph):
 
         components.append(component)
 
-    return componentsents
+    return components
