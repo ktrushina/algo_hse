@@ -15,6 +15,12 @@ INF = float("inf")
     pytest.param({"A": [("B", 9), ("C", 2)], "C": [("B", 1)],
                   "B": [("D", 4)], "E": []}, "A",
                  {"A": 0, "B": 3, "C": 2, "D": 7, "E": INF}, id="later-improvement"),
+    pytest.param(
+        {"A": [("B", 1.0), ("C", 0.25)], "C": [("B", 0.5)]},
+        "A",
+        {"A": 0, "B": 0.75, "C": 0.25},
+        id="fractional-weights-improve-direct-path",
+    ),
     pytest.param({0: [(0, 0), (1, 0)], 1: [(0, 0), (2, 0)]}, 0,
                  {0: 0, 1: 0, 2: 0}, id="zero-weight-cycle"),
     pytest.param({"A": [("B", 8), ("B", 2), ("B", 6)]}, "A",
