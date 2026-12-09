@@ -51,3 +51,16 @@ def test_long_chain_with_and_without_cycle():
     assert analyze_graph(graph) == (False, list(range(n)))
     graph[n - 1] = [n - 2]
     assert analyze_graph(graph) == (True, [n - 2, n - 1, n - 2])
+
+
+def test_self_loop_with_nan_label():
+    vertex = float("nan")
+    graph = {vertex: [vertex]}
+
+    has_cycle, cycle = analyze_graph(graph)
+
+    assert has_cycle is True
+    assert len(cycle) == 2
+    assert cycle[0] is vertex
+    assert cycle[1] is vertex
+
